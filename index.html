@@ -77,8 +77,20 @@ footer{padding:30px 7vw;background:#35382e;color:#f8f5ee;text-align:center;font-
   <div id="cart-items"></div>
   <div class="totals"><span>Subtotal</span><span id="subtotal">RM0.00</span></div>
   <div class="notice" id="delivery-note">Add products to see your delivery offer. Free delivery applies to orders above RM50, according to the proposed store policy.</div>
-  <button class="checkout" disabled>Checkout — gateway setup required</button>
-  <div class="notice">This starter version is a storefront prototype. It does not collect customer details or process payments yet. Connect a secure payment gateway and server-side order handling before launch.</div>
+  <div class="customer-details">
+  <h3>Customer Information</h3>
+
+  <input type="text" id="customer-name"
+         placeholder="Full Name" required>
+
+  <input type="email" id="customer-email"
+         placeholder="Email Address" required>
+
+  <input type="tel" id="customer-phone"
+         placeholder="Phone Number" required>
+</div>
+  <button class="checkout" onclick="checkout()">Proceed to Checkout</button>
+  <div class="notice">Please enter your customer details before proceeding to secure payment.</div>
 </aside>
 <script>
 const products = [
@@ -91,7 +103,7 @@ const cart={};
 const money=n=>"RM"+n.toFixed(2);
 document.getElementById("products").innerHTML=products.map(p=>`
  <article class="product">
-  <div class="product-art"><img src="./${p.id}.jpg" alt="${p.name} candle" style="width:100%;height:220px;object-fit:contain;border-radius:12px;"></div>
+  <div class="product-art" aria-hidden="true"><div class="mini-jar"><div class="mini-label">Lumière<br><small>${p.name.toUpperCase()}</small></div></div></div>
   <h3>${p.name}</h3><div class="notes">${p.scent} — ${p.notes}</div>
   <div class="meta">100g · Approx. 25 hours</div><div class="price">${money(p.price)}</div>
   <button class="add" onclick="addToCart('${p.id}')">ADD TO BAG</button>
@@ -109,6 +121,52 @@ function renderCart(){
  document.getElementById("delivery-note").textContent=count?(total>50?"Your order qualifies for free delivery under the proposed RM50 threshold.":"Add "+money(50-total+0.01)+" more to reach RM50 and qualify for free delivery under the proposed store policy."):"Add products to see your delivery offer.";
 }
 function toggleCart(open){document.getElementById("cart-panel").classList.toggle("open",open)}
+
+async function checkout() {
+  const name = document.getElementById("customer-name").value.trim();
+  const email = document.getElementById("customer-email").value.trim();
+  const phone = document.getElementById("customer-phone").value.trim();
+
+  if (!name || !email || !phone) {
+    alert("Please complete all customer details.");
+    return;
+  }
+
+  if (Object.keys(cart).length === 0) {
+    alert("Your shopping bag is empty.");
+    return;
+  }
+
+  try {
+ const response = await fetch("https://lumiere-candle-backend.onrender.com/api/create-bill", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        cart: cart,
+        customer: {
+          name: name,
+          email: email,
+          phone: phone
+        }
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success || !result.paymentUrl) {
+      throw new Error(result.error || "Unable to create payment.");
+    }
+
+    window.location.href = result.paymentUrl;
+
+  } catch (error) {
+    alert("Checkout error: " + error.message);
+    console.error(error);
+  }
+}
+
 renderCart();
 </script>
 </body>
