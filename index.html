@@ -23,7 +23,7 @@ h1{font:clamp(42px,6vw,76px)/1.04 Georgia,serif;font-weight:normal;margin:18px 0
 .candle-label small{display:block;font:8px Arial,sans-serif;letter-spacing:.16em;margin-top:8px}
 .flame{position:absolute;top:-39px;width:17px;height:31px;background:#d8a45c;border-radius:90% 10% 70% 40%;transform:rotate(8deg);box-shadow:0 0 30px #d9a45c88}
 section{padding:64px 7vw}.section-head{text-align:center;margin-bottom:34px}.section-head h2{font:38px Georgia,serif;font-weight:normal;margin:10px 0}.section-head p{color:var(--muted);line-height:1.6}
-.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.products{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
 .product{background:var(--paper);border:1px solid var(--line);padding:14px}
 .product-art{height:190px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#e4e0d4,#f4eee1);margin-bottom:16px}
 .mini-jar{width:88px;height:116px;border-radius:13px 13px 19px 19px;background:linear-gradient(90deg,#936e4c,#c39d73,#8c6749);display:flex;align-items:center;justify-content:center;box-shadow:10px 12px 15px #5c4c2d22}
@@ -94,10 +94,11 @@ footer{padding:30px 7vw;background:#35382e;color:#f8f5ee;text-align:center;font-
 </aside>
 <script>
 const products = [
- {id:"purify",name:"Purify",scent:"Lime & Basil",notes:"Citrus top notes, spicy basil and vetiver.",price:10},
- {id:"soothe",name:"Soothe",scent:"Tuscan Lavender",notes:"Lavender with fresh juniper notes.",price:10},
- {id:"romantic",name:"Romantic",scent:"Rose Garden",notes:"Rose, lily-of-the-valley and elegant musk.",price:10},
- {id:"refresh",name:"Refresh",scent:"Sea Salt & Wood Sage",notes:"Fresh green notes, sea salt and woody sage.",price:10}
+{id:"rose scent",name:"Rose Scent",scent:"Rose Scent",notes:"A soft and elegant floral fragrance.",price:10},
+{id:"cherry honey",name:"Cherry Honey",scent:"Cherry Honey",notes:"A sweet blend of cherry and honey.",price:10},
+{id:"jasmine",name:"Jasmine",scent:"Jasmine",notes:"A fresh and delicate floral fragrance.",price:10},
+{id:"lavender",name:"Lavender",scent:"Lavender",notes:"A calming lavender fragrance.",price:10},
+{id:"latte",name:"Latte",scent:"Latte",notes:"A warm and comforting coffee fragrance.",price:10}
 ];
 const cart={};
 const money=n=>"RM"+n.toFixed(2);
