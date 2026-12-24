@@ -88,6 +88,23 @@ footer{padding:30px 7vw;background:#35382e;color:#f8f5ee;text-align:center;font-
 
   <input type="tel" id="customer-phone"
          placeholder="Phone Number" required>
+         <input type="text" id="delivery-address"
+    placeholder="House / Unit No. and Street" required>
+
+<input type="text" id="delivery-area"
+    placeholder="Residential Area" required>
+
+<input type="text" id="delivery-postcode"
+    placeholder="Postcode" required>
+
+<input type="text" id="delivery-city"
+    placeholder="City" required>
+
+<input type="text" id="delivery-state"
+    placeholder="State" required>
+
+<textarea id="delivery-notes"
+    placeholder="Delivery Notes (Optional)"></textarea>
 </div>
   <button class="checkout" onclick="checkout()">Proceed to Checkout</button>
   <div class="notice">Please enter your customer details before proceeding to secure payment.</div>
@@ -127,12 +144,28 @@ async function checkout() {
   const name = document.getElementById("customer-name").value.trim();
   const email = document.getElementById("customer-email").value.trim();
   const phone = document.getElementById("customer-phone").value.trim();
-
+const delivery = {
+    address: document.getElementById("delivery-address").value.trim(),
+    area: document.getElementById("delivery-area").value.trim(),
+    postcode: document.getElementById("delivery-postcode").value.trim(),
+    city: document.getElementById("delivery-city").value.trim(),
+    state: document.getElementById("delivery-state").value.trim(),
+    notes: document.getElementById("delivery-notes").value.trim()
+};
   if (!name || !email || !phone) {
     alert("Please complete all customer details.");
     return;
   }
-
+if (
+  !delivery.address ||
+  !delivery.area ||
+  !delivery.postcode ||
+  !delivery.city ||
+  !delivery.state
+) {
+  alert("Please complete your delivery address.");
+  return;
+}
   if (Object.keys(cart).length === 0) {
     alert("Your shopping bag is empty.");
     return;
